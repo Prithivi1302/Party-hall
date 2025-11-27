@@ -1,0 +1,482 @@
+/* ============================
+   GLOBAL RESPONSIVE FIXES
+============================ */
+/* Fix overflow without touching original CSS */
+/* GLOBAL FIXES */
+html, body {
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Prevent sideways scrolling */
+body, html {
+    overflow-x: hidden;
+}
+
+/* Section padding reduce on small screens */
+@media (max-width: 768px) {
+    :root {
+        --padding-section: 40px;
+    }
+
+    h1 { font-size: 2.2rem; }
+    h2 { font-size: 1.6rem; }
+    h3 { font-size: 1.3rem; }
+}
+
+/* ============================
+   HEADER RESPONSIVE
+============================ */
+
+
+
+/* ============================
+   HERO RESPONSIVE
+============================ */
+
+@media (max-width: 768px) {
+    .hero-section {
+        height: 50vh;
+    }
+
+    .hero-content {
+        padding: 20px;
+    }
+
+    .hero-content h1 {
+        font-size: 2.2rem;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 450px) {
+    .hero-section {
+        height: 80vh;
+    }
+}
+
+/* ============================
+   EVENT CARDS
+============================ */
+
+@media (max-width: 992px) {
+    .event-cards {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .card img {
+        height: 180px;
+    }
+}
+
+/* ============================
+   PROCESS STEPS
+============================ */
+
+@media (max-width: 768px) {
+    .process-steps {
+        flex-direction: column;
+        text-align: center;
+    }
+}
+
+/* ============================
+   GALLERY GRID
+============================ */
+
+@media (max-width: 768px) {
+    .gallery-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-item.wide {
+        grid-column: span 1;
+    }
+}
+
+/* ============================
+   CONTACT PAGE
+============================ */
+
+@media (max-width: 992px) {
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .info-column {
+        order: -1;
+    }
+}
+
+@media (max-width: 600px) {
+    .form-group-half {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================
+   PRICING PAGE
+============================ */
+
+@media (max-width: 992px) {
+    .pricing-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .pricing-plan {
+        max-width: 100%;
+    }
+}
+
+/* ============================
+   SERVICES PAGE
+============================ */
+
+@media (max-width: 992px) {
+    .service-category-block {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .service-category-block .service-img {
+        width: 100%;
+        height: 250px;
+    }
+}
+
+/* ============================
+   HALL DETAILS PAGE
+============================ */
+
+@media (max-width: 992px) {
+    .hall-details-layout {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .hall-main-img {
+        height: auto;
+        width: 100%;
+    }
+}
+
+/* ============================
+   FOOTER RESPONSIVE
+============================ */
+
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+
+    .footer-links ul {
+        padding-bottom: 20px;
+    }
+}
+
+/* ============================
+   LANDSCAPE FIXES
+============================ */
+
+@media (orientation: landscape) and (max-height: 500px) {
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+
+    section {
+        padding: 30px 0 !important;
+    }
+
+    .card img {
+        height: 150px;
+    }
+
+}
+/* ================================
+   MOBILE & TABLET MENU (WORKING)
+================================ */
+@media (max-width: 1280px) {
+
+    /* Show hamburger */
+    #menuToggle {
+        display: block;
+        background: none;
+        border: none;
+        cursor: pointer;
+        z-index: 10000;
+    }
+
+    /* MOBILE NAV (HIDDEN INITIALLY) */
+    #main-nav-list {
+        position: fixed;
+        top: 0;
+        right: -280px;   /* hidden */
+        width: 260px;
+        height: 100%;
+        background: #fff;
+        padding: 40px 25px;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        transition: right 0.35s ease;
+        z-index: 9999;
+    }
+
+    /* VISIBLE STATE (JS adds .open) */
+    #main-nav-list.open {
+        right: 0;
+    }
+
+    /* MOBILE MENU UL */
+    #main-nav-list ul {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    /* OVERLAY */
+    #menuOverlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0,0,0,0.55);
+        opacity: 0;
+        pointer-events: none;
+        transition: 0.3s ease;
+        z-index: 9998;
+    }
+
+    /* VISIBLE OVERLAY (JS adds .show) */
+    #menuOverlay.show {
+        opacity: 1;
+        pointer-events: all;
+    }
+
+    /* Hide dropdowns initially */
+    .dropdown-menu {
+        display: none;
+        flex-direction: column;
+        gap: 10px;
+        padding-left: 15px;
+    }
+
+    /* Dropdown open state */
+    .has-dropdown.open .dropdown-menu {
+        display: flex;
+    }
+}
+
+/* DESKTOP - NORMAL MENU */
+@media (min-width: 1280px) {
+    #menuToggle,
+    #menuOverlay {
+        display: none !important;
+    }
+
+    #main-nav-list {
+        position: static !important;
+        display: block !important;
+        width: auto !important;
+        height: auto !important;
+        right: 0 !important;
+    }
+}
+/* HAMBURGER LINES */
+#menuToggle span {
+    display: block;
+    width: 28px;
+    height: 3px;
+    background: #1A3E5C;
+    margin: 6px 0;
+    border-radius: 3px;
+    transition: 0.4s ease;
+}
+
+/* TURN INTO X */
+#menuToggle.active span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+
+#menuToggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+#menuToggle.active span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* ✅ HIDE ON DESKTOP */
+.mobile-book-btn {
+  display: none;
+}
+
+/* ✅ SHOW ONLY MOBILE + TABLET */
+@media (max-width: 1280px) {
+  .mobile-book-btn {
+    display: block;
+    background: #FFC300;
+    color: #1A3E5C;
+    font-weight: 700;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    position: absolute;
+    right: 60px; /* adjust if needed */
+    top: 18px;
+    z-index: 2002;
+  }
+}
+@media (max-width: 1280px) {
+  .mobile-book-btn {
+    display: block;
+    background: #FFC300;
+    color: #1A3E5C;
+    font-weight: 700;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 6px;
+    position: absolute;
+    right: 60px;
+    top: 14px;
+    z-index: 2002;
+  }
+}
+/* Hide Check Availability in mobile & tablet */
+@media (max-width: 1280px) {
+  .mobile-hide {
+    display: none !important;
+  }
+}
+
+@media (max-width: 1280px) {
+
+  /* hide submenu initially */
+  .dropdown-menu {
+    display: none !important;
+  }
+
+  /* show only when JS adds .open */
+  .has-dropdown.open .dropdown-menu {
+    display: block !important;
+  }
+
+  /* optional: indent subitems */
+  .has-dropdown.open .dropdown-menu li {
+    padding-left: 15px;
+  }
+}
+@media (max-width: 1280px) {
+  /* Add divider lines for submenu items */
+  .dropdown-menu li {
+    border-bottom: 1px solid #e5e5e5;
+    padding: 12px 0;
+  }
+
+  /* Remove last line */
+  .dropdown-menu li:last-child {
+    border-bottom: none;
+  }
+
+  /* Optional: better spacing */
+  .dropdown-menu {
+    padding-left: 15px;
+    margin-top: 10px;
+  }
+}
+/* Hidden on desktop */
+.mobile-menu-brand {
+    display: none;
+}
+
+@media (max-width: 1280px) {
+  .mobile-menu-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 20px;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .mobile-menu-brand img {
+    width: 50px;
+    height: auto;
+  }
+
+  .mobile-menu-brand .hall-name {
+    font-size: 20px;
+    font-weight: 600;
+    color: #333;
+    white-space: nowrap;
+  }
+}
+/* Hide contact info on desktop */
+.mobile-contact-list {
+    display: none;
+}
+
+@media (max-width: 1280px) {
+
+  .mobile-contact-list {
+      display: block;
+      padding: 20px;
+      background: #fafafa;
+      border-top: 1px solid #ddd;
+  }
+
+  .mobile-contact-list .info-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 14px;
+  }
+
+  .mobile-contact-list .icon {
+      font-size: 20px;
+      width: 30px;
+  }
+
+  .mobile-contact-list .text {
+      font-size: 16px;
+      color: #333;
+      text-decoration: none;
+  }
+
+  .mobile-contact-list .text:hover {
+      text-decoration: underline;
+  }
+}
+* Hide on desktop */
+.mobile-menu-brand,
+.mobile-menu-items,
+.mobile-contact-list {
+    display: none;
+}
+
+@media (max-width: 1280px) {
+
+  /* LOGO + NAME */
+  .mobile-menu-brand {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid #ddd;
+  }
+  .mobile-menu-brand img {
+      width: 70px;
+      height: auto;
+      margin-bottom: 8px;
+  }
+  .mobile-menu-brand .hall-name {
+      font-size: 22px;
+      font-weight: 700;
+      text-align: center;
+      color: #333;
+  }
+}

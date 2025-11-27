@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ | Frequently Asked Questions - [Your Hall Name]</title>
+    
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/responsive.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header id="main-header" role="banner">
+        <div class="container">
+            <a href="../index.html" class="logo">Your Hall Name</a>
+            <nav class="main-nav" role="navigation" aria-label="FAQ Navigation">
+                <ul>
+                    <li><a href="../index.html">Home</a></li>   
+                    <li><a href="party hall.html">party hall</a></li>     
+                    <li class="has-dropdown">
+                     <a href="" aria-expanded="false" aria-haspopup="true">Our Services <i class="fa fa-angle-down fa-indicator"></i></a>
+                     <ul class="dropdown-menu">
+                     <li><a href="events/birthday.html">Birthday Parties</a></li>
+                     <li><a href="events/corporate.html">Corporate Events</a></li>
+                     <li><a href="events/anniversary.html">Anniversary</a></li>
+                     <li><a href="events/baby-shower.html">Baby Shower</a></li>
+                     <li><a href="events/farewell.html">Farewell</a></li>
+                </ul>
+                </li>
+                    <li><a href="gallery.html">Gallery</a></li>
+                    <li><a href="contact.html" class="btn-secondary">Check Availability</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main role="main">
+        
+        <section id="faq-hero" class="section-padding section-light-bg">
+            <div class="container text-center">
+                <h2>Your Questions, Answered Instantly</h2>
+                <p class="tagline">Find quick answers about booking, capacity, catering, and policies.</p>
+            </div>
+        </section>
+
+        <section id="faq-list" class="section-padding">
+            <div class="container">
+
+                <div class="faq-accordion">
+                    
+                    <h3 class="faq-category-title">Booking & Availability</h3>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="content-1">
+                            What is the process to check dates and book the hall?
+                        </button>
+                        <div class="accordion-content" id="content-1">
+                            <p>You can check preliminary availability directly on our <a href="contact.html">Contact Page</a> by filling out the date inquiry form. We require a **50% non-refundable deposit** to officially secure your date. The remaining balance is due 30 days before your event.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="content-2">
+                            What is your cancellation and refund policy?
+                        </button>
+                        <div class="accordion-content" id="content-2">
+                            <p>Deposits are non-refundable. If you cancel 60 days or more before the event, no further fees apply. Cancellations within 30 days are subject to the full rental fee. Please review our full <a href="terms.html">Terms & Conditions</a> for details.</p>
+                        </div>
+                    </div>
+
+                    <h3 class="faq-category-title">Venue & Capacity</h3>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="content-3">
+                            What is the maximum guest capacity for the main hall?
+                        </button>
+                        <div class="accordion-content" id="content-3">
+                            <p>Our hall can comfortably host up to **150 guests** for a standing reception or cocktail-style event, and **90 guests** for a seated dinner setup. Please let us know your expected number of guests in your inquiry.</p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" aria-expanded="false" aria-controls="content-4">
+                            What amenities are included with the rental?
+                        </button>
+                        <div class="accordion-content" id="content-4">
+                            <p>All rentals include:</p>
+                            <ul>
+                                <li>High-speed Wi-Fi and built-in sound system (Bluetooth enabled).</li>
+                                <li>Customizable LED ambient lighting.</li>
+                                <li>Use of our kitchenette/prep area.</li>
+                                <li>Standard tables and chairs for up to 90 guests.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+        
+        <section id="faq-cta" class="section-padding text-center section-light-bg">
+            <div class="container">
+                <h2>Ready to Start Planning?</h2>
+                <p>If your question wasn't answered here, we are happy to help directly.</p>
+                <a href="contact.html" class="btn-primary btn-large">Contact Our Team Now</a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="main-footer" role="contentinfo">
+        <div class="container footer-grid">
+            <div class="footer-info">
+                <h4>[Your Hall Name]</h4>
+                <p>The premier venue for private celebrations in [Your City].</p>
+                <p>Email: <a href="mailto:info@yourhallname.com">info@yourhallname.com</a></p>
+                <p>Phone: <a href="tel:+15551234567">(555) 123-4567</a></p>
+            </div>
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="privacy.html">Privacy Policy</a></li>
+                    <li><a href="terms.html">Terms & Conditions</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Follow</h4>
+                <ul>
+                    
+                </ul>
+            </div>
+        </div>
+        <div class="copyright text-center">
+            &copy; <span id="year-faq"></span> Your Hall Name. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('year-faq').textContent = new Date().getFullYear();
+        // --- NOTE: Basic JavaScript for Accordion Functionality ---
+        // In a live professional site, you would add JS here to toggle
+        // the 'aria-expanded' attribute and show/hide the 'accordion-content'.
+    </script>
+</body>
+</html>
